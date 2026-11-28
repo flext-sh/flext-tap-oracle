@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT Tap Oracle Utilities - Domain-specific utilities for Oracle tap operations.
 
 This module provides complete Oracle tap utilities extending u

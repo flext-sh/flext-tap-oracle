@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Singer Oracle tap protocols for FLEXT ecosystem.
 
 Only ``TapOracle.Tap`` (consumed by ``streams.py``) and
