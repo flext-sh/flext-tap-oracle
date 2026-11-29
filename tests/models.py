@@ -1,4 +1,4 @@
-"""Models for flext-tap-oracle tests - uses composition with TestsFlextModels.
+"""Test models for flext-tap-oracle.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -15,21 +15,11 @@ from tests import FlextTapOracleModels
 
 
 class TestsFlextTapOracleModels(FlextTestsModels, FlextTapOracleModels):
-    """Models for flext-tap-oracle tests - uses composition with TestsFlextModels.
+    """Oracle tap test models extending the shared and production facades.
 
-    Architecture: Uses composition (not inheritance) with TestsFlextModels
-    and FlextTapOracleModels for flext-tap-oracle-specific model definitions.
-
-    Access patterns:
-    - TestsFlextTapOracleModels.Tests.* = flext_tests test models (via composition)
-    - TestsFlextTapOracleModels.TapOracle.* = flext-tap-oracle-specific test models
-    - TestsFlextTapOracleModels.Entity, .Value, etc. =
-      FlextTapOracleModels domain models (via composition)
-
-    Rules:
-    - Use composition, not inheritance (TestsFlextModels deprecates subclassing)
-    - flext-tap-oracle-specific models go in TapOracle namespace
-    - Generic models accessed via Tests namespace
+    Tests extends FlextTestsModels.Tests with Oracle connection, Singer stream,
+    table and extraction configuration models. Production TapOracle, Entity
+    and Value models remain inherited from FlextTapOracleModels.
     """
 
     class Tests(FlextTestsModels.Tests):
