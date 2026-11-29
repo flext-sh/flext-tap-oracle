@@ -1,4 +1,4 @@
-"""Models for flext-tap-oracle tests - uses composition with TestsFlextModels.
+"""Test models for flext-tap-oracle.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -11,119 +11,99 @@ from typing import Annotated
 
 from flext_tests import FlextTestsModels
 
-from flext_tap_oracle import FlextTapOracleModels
+from tests import FlextTapOracleModels
 
 
 class TestsFlextTapOracleModels(FlextTestsModels, FlextTapOracleModels):
-    """Models for flext-tap-oracle tests - uses composition with TestsFlextModels.
+    """Oracle tap test models extending the shared and production facades.
 
-    Architecture: Uses composition (not inheritance) with TestsFlextModels
-    and FlextTapOracleModels for flext-tap-oracle-specific model definitions.
-
-    Access patterns:
-    - TestsFlextTapOracleModels.Tests.* = flext_tests test models (via composition)
-    - TestsFlextTapOracleModels.TapOracle.* = flext-tap-oracle-specific test models
-    - TestsFlextTapOracleModels.Entity, .Value, etc. =
-      FlextTapOracleModels domain models (via composition)
-
-    Rules:
-    - Use composition, not inheritance (TestsFlextModels deprecates subclassing)
-    - flext-tap-oracle-specific models go in TapOracle namespace
-    - Generic models accessed via Tests namespace
+    Tests extends FlextTestsModels.Tests with Oracle connection, Singer stream,
+    table and extraction configuration models. Production TapOracle, Entity
+    and Value models remain inherited from FlextTapOracleModels.
     """
 
-    class TapOracle(FlextTapOracleModels.TapOracle):
-        """Tap Oracle test models - domain-specific for Oracle tap testing.
+    class Tests(FlextTestsModels.Tests):
+        """Test models namespace for flext-tap-oracle tests."""
 
-        Contains test models specific to Oracle tap functionality including:
-        - Singer protocol test models
-        - Oracle database test models
-        - Stream processing test models
-        - Configuration test models
-        """
+        class TestOracleConnection(FlextTapOracleModels.Entity):
+            """Test model for Oracle database connections."""
 
-        class Tests:
-            """Test models namespace for flext-tap-oracle tests."""
+            host: Annotated[str, m.Field(description="Oracle database hostname")]
+            port: Annotated[int, m.Field(description="Oracle database port")]
+            service_name: Annotated[str, m.Field(description="Oracle service name")]
+            username: Annotated[
+                str,
+                m.Field(description="Oracle database username"),
+            ]
+            password: Annotated[
+                str,
+                m.Field(description="Oracle database password"),
+            ]
 
-            class TestOracleConnection(FlextTapOracleModels.Entity):
-                """Test model for Oracle database connections."""
+            @property
+            def connection_string(self) -> str:
+                """The Oracle connection string."""
+                return f"oracle://{self.username}:***@{self.host}:{self.port}/{self.service_name}"
 
-                host: Annotated[str, m.Field(description="Oracle database hostname")]
-                port: Annotated[int, m.Field(description="Oracle database port")]
-                service_name: Annotated[str, m.Field(description="Oracle service name")]
-                username: Annotated[
-                    str,
-                    m.Field(description="Oracle database username"),
-                ]
-                password: Annotated[
-                    str,
-                    m.Field(description="Oracle database password"),
-                ]
+        class TestSingerStream(FlextTapOracleModels.Entity):
+            """Test model for Singer streams."""
 
-                @property
-                def connection_string(self) -> str:
-                    """The Oracle connection string."""
-                    return f"oracle://{self.username}:***@{self.host}:{self.port}/{self.service_name}"
+            stream_name: Annotated[
+                str,
+                m.Field(description="Name of the Singer stream"),
+            ]
+            table_name: Annotated[
+                str,
+                m.Field(description="Name of the source table"),
+            ]
+            replication_method: Annotated[
+                str,
+                m.Field(description="Replication method for the stream"),
+            ]
+            is_selected: Annotated[
+                bool,
+                m.Field(description="Whether the stream is selected"),
+            ] = True
 
-            class TestSingerStream(FlextTapOracleModels.Entity):
-                """Test model for Singer streams."""
+        class TestOracleTable(FlextTapOracleModels.Entity):
+            """Test model for Oracle tables."""
 
-                stream_name: Annotated[
-                    str,
-                    m.Field(description="Name of the Singer stream"),
-                ]
-                table_name: Annotated[
-                    str,
-                    m.Field(description="Name of the source table"),
-                ]
-                replication_method: Annotated[
-                    str,
-                    m.Field(description="Replication method for the stream"),
-                ]
-                is_selected: Annotated[
-                    bool,
-                    m.Field(description="Whether the stream is selected"),
-                ] = True
+            table_name: Annotated[
+                str,
+                m.Field(description="Name of the Oracle table"),
+            ]
+            schema_name: Annotated[
+                str,
+                m.Field(description="Schema containing the table"),
+            ]
+            column_count: Annotated[
+                int,
+                m.Field(description="Number of columns in the table"),
+            ]
+            row_count: Annotated[
+                int | None,
+                m.Field(description="Number of rows in the table"),
+            ] = None
 
-            class TestOracleTable(FlextTapOracleModels.Entity):
-                """Test model for Oracle tables."""
+        class TestExtractionConfig(FlextTapOracleModels.Entity):
+            """Test model for extraction configurations."""
 
-                table_name: Annotated[
-                    str,
-                    m.Field(description="Name of the Oracle table"),
-                ]
-                schema_name: Annotated[
-                    str,
-                    m.Field(description="Schema containing the table"),
-                ]
-                column_count: Annotated[
-                    int,
-                    m.Field(description="Number of columns in the table"),
-                ]
-                row_count: Annotated[
-                    int | None,
-                    m.Field(description="Number of rows in the table"),
-                ] = None
-
-            class TestExtractionConfig(FlextTapOracleModels.Entity):
-                """Test model for extraction configurations."""
-
-                batch_size: Annotated[
-                    int,
-                    m.Field(description="Number of rows per batch"),
-                ]
-                parallel_streams: Annotated[
-                    int,
-                    m.Field(description="Number of parallel streams for extraction"),
-                ]
-                timeout_seconds: Annotated[
-                    int,
-                    m.Field(description="Query timeout in seconds"),
-                ]
-                max_rows: Annotated[
-                    int | None,
-                    m.Field(description="Maximum number of rows to extract"),
-                ] = None
+            batch_size: Annotated[
+                int,
+                m.Field(description="Number of rows per batch"),
+            ]
+            parallel_streams: Annotated[
+                int,
+                m.Field(description="Number of parallel streams for extraction"),
+            ]
+            timeout_seconds: Annotated[
+                int,
+                m.Field(description="Query timeout in seconds"),
+            ]
+            max_rows: Annotated[
+                int | None,
+                m.Field(description="Maximum number of rows to extract"),
+            ] = None
 
 
 m = TestsFlextTapOracleModels
