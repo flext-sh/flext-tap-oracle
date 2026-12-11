@@ -11,13 +11,11 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from pydantic_settings import SettingsConfigDict
-
-
 from typing import TYPE_CHECKING, Annotated, ClassVar
 
 from flext_db_oracle import FlextDbOracleSettings
 from flext_meltano import FlextMeltanoSettings, m, t
+from pydantic_settings import SettingsConfigDict
 
 
 class FlextTapOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
