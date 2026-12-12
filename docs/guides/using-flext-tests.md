@@ -1,5 +1,6 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/using-flext-tests.md`; adjust that workspace source, never this member projection. -->
+<!-- Projection digest: sha256:4b0785e8e6409e77e7e7cdfafc44f64e8e19e64cf50b5a697f3759a2bcc29431; a hand edit fails make check. -->
 
 # flext-tap-oracle - Using flext-tests
 

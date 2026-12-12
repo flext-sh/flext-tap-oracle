@@ -1,5 +1,6 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/security.md`; adjust that workspace source, never this member projection. -->
+<!-- Projection digest: sha256:0d482ac2300ea25bcfad163479e9fbe886f2a8060cd254eb0040fa1abee7f660; a hand edit fails make check. -->
 
 # flext-tap-oracle - Security Guide
 

@@ -1,5 +1,6 @@
-<!-- AUTO-GENERATED FILE — regenerate through `make gen` from the workspace root. -->
+<!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/migration-to-v0.13.0.md`; adjust that workspace source, never this member projection. -->
+<!-- Projection digest: sha256:1c7250cc17d467e6054cb15f173c01847beecf4f969a0a83d67691a42cb5dcbf; a hand edit fails make check. -->
 
 # flext-tap-oracle - Migration to v0.13.0
 
