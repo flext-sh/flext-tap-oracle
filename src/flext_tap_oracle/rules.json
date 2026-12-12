@@ -51,7 +51,7 @@
     },
     "configuration": {
       "base_class": "flext_core.settings.base.Config",
-      "settings_class": "flext_core.settings.base.BaseSettings",
+      "settings_class": "flext_core.FlextSettings",
       "validation": "pydantic_v2",
       "environment_prefix": "FLEXT_TAP_ORACLE_",
       "config_manager": "flext_core.settings.ConfigManager",

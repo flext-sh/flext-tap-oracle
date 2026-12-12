@@ -212,11 +212,7 @@ class FlextTapOracleStreams:
                         "table_name": self.table_name,
                         "stream_name": self.name,
                         "column_count": len(table.columns),
-                        "oracle_schema": getattr(
-                            table,
-                            "schema_name",
-                            c.TapOracle.DEFAULT_OPERATION_NAME,
-                        ),
+                        "oracle_schema": table.schema_name,
                         "table_type": getattr(table, "table_type", "TABLE"),
                     }
             except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
