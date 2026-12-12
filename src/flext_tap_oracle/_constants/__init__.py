@@ -19,20 +19,15 @@ if TYPE_CHECKING:
     from flext_tap_oracle._constants.values import FlextTapOracleConstantsValues
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleConstantsBase": ".base",
+    "FlextTapOracleConstantsReplication": ".replication",
+    "FlextTapOracleConstantsValues": ".values",
+}
+__all__ = (
     "FlextTapOracleConstantsBase",
     "FlextTapOracleConstantsReplication",
     "FlextTapOracleConstantsValues",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleConstantsBase": ".base",
-        "FlextTapOracleConstantsReplication": ".replication",
-        "FlextTapOracleConstantsValues": ".values",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleConstantsReplication",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

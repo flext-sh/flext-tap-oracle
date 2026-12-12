@@ -15,11 +15,9 @@ if TYPE_CHECKING:
     from tests.unit.test_enterprise_tap import TestsFlextTapOracleEnterpriseTap
 
 
-__all__: tuple[str, ...] = ("TestsFlextTapOracleEnterpriseTap",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "TestsFlextTapOracleEnterpriseTap": ".test_enterprise_tap",
+}
+__all__ = ("TestsFlextTapOracleEnterpriseTap",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"TestsFlextTapOracleEnterpriseTap": ".test_enterprise_tap"},
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
