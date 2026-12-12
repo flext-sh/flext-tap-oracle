@@ -12,9 +12,11 @@ from __future__ import annotations
 import sys
 from collections.abc import Sequence
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 
-from flext_tap_oracle import FlextTapOracleSettings, c, e, m, p, r, t, u
+from flext_meltano.services import FlextMeltanoDeclarativeTap
+
+from flext_tap_oracle import FlextTapOracleSettings, __title__, c, e, m, p, r, t, u
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -296,6 +298,20 @@ class FlextTapOracleCli:
         """
         logger = u.fetch_logger(__name__)
         command_args = sys.argv[1:] if args is None else args
+        if any(flag in command_args for flag in ("--help", "--about", "--version")):
+
+            class OracleTapMetadata(m.Meltano.SingerTapBase):
+                """Oracle tap identity and settings for Singer metadata commands."""
+
+                name = c.TapOracle.TAP_NAME
+                package_name = __title__
+                config_jsonschema: ClassVar[t.JsonDict] = (
+                    FlextTapOracleSettings.model_json_schema()
+                )
+
+            return FlextMeltanoDeclarativeTap.Instance(OracleTapMetadata).run_cli(
+                command_args, c.TapOracle.TAP_NAME
+            )
         if "--discover" in command_args:
             result = FlextTapOracleCli.handle_discover_command()
             return 0 if result.success else 1

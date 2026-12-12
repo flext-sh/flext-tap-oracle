@@ -16,7 +16,7 @@ from typing import Annotated, Never, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
-from flext_tap_oracle import FlextTapOracleSettings, m, p, t
+from flext_tap_oracle import FlextTapOracleSettings, c, m, p, t
 
 
 class FlextTapOracleService(FlextMeltanoTapServiceBase):
@@ -25,7 +25,7 @@ class FlextTapOracleService(FlextMeltanoTapServiceBase):
     tap_name: Annotated[
         t.NonEmptyStr,
         m.Field(description="Canonical Singer tap identifier."),
-    ] = "tap-oracle"
+    ] = c.TapOracle.TAP_NAME
 
     def __init__(self, settings: FlextTapOracleSettings | None = None) -> None:
         """Expose the canonical settings bootstrap on the concrete tap facade.
