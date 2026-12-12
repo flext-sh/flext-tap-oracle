@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/configuration.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:a4fccb506bb5bef7640c70d151f778e1ba1866da445236237bdcbd0049a61549; a hand edit fails make check. -->
+<!-- Projection digest: sha256:9957087fba768a9f1826e40aefcec8889a9c6d1457a045b5e53c252e20677b82; a hand edit fails make check. -->
 
 # flext-tap-oracle - Configuration
 
@@ -10,4 +10,7 @@
 
 > Project profile: `flext-tap-oracle`
 
-This guide is maintained once in the FLEXT workspace and is not copied into members. Read it on the branch this project integrates on: [Configuration](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/configuration.md).
+This guide is maintained once in the FLEXT workspace and is not copied into members.
+Read it on the branch this project integrates on:
+
+[Configuration](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/configuration.md)

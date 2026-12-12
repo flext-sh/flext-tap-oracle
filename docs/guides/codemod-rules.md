@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/codemod-rules.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:2b5275f0339424a604d2565e16c3980b1de9201df2b604458ef072f8173744e1; a hand edit fails make check. -->
+<!-- Projection digest: sha256:850dc678e798f6d07f95fc92cc31a83529f3330b3f3a38e116d5fa85cd33425f; a hand edit fails make check. -->
 
 # flext-tap-oracle - Codemod Rules
 
@@ -10,4 +10,8 @@
 
 > Project profile: `flext-tap-oracle`
 
-This guide is maintained once in the FLEXT workspace and is not copied into members. Read it on the branch this project integrates on: [Codemod Rules](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/codemod-rules.md).
+This guide is maintained once in the FLEXT workspace and is not copied into members.
+Read it on the branch this project integrates on:
+
+[Codemod
+Rules](https://github.com/flext-sh/flext/blob/0.12.0-dev/docs/guides/codemod-rules.md)
