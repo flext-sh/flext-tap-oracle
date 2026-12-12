@@ -208,11 +208,10 @@ class FlextTapOracleStreams:
                 )
                 if table_metadata_result.success:
                     table = table_metadata_result.value
-                    columns = getattr(table, "columns", [])
                     return {
                         "table_name": self.table_name,
                         "stream_name": self.name,
-                        "column_count": len(columns) if u.list_like(columns) else 0,
+                        "column_count": len(table.columns),
                         "oracle_schema": getattr(
                             table,
                             "schema_name",

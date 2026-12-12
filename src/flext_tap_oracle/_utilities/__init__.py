@@ -16,18 +16,10 @@ if TYPE_CHECKING:
     from flext_tap_oracle._utilities.client import FlextTapOracleUtilitiesClient
 
 
-__all__: tuple[str, ...] = (
-    "FlextTapOracleUtilitiesBase",
-    "FlextTapOracleUtilitiesClient",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleUtilitiesBase": ".base",
+    "FlextTapOracleUtilitiesClient": ".client",
+}
+__all__ = ("FlextTapOracleUtilitiesBase", "FlextTapOracleUtilitiesClient")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleUtilitiesBase": ".base",
-        "FlextTapOracleUtilitiesClient": ".client",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextTapOracleUtilitiesClient",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

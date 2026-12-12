@@ -16,15 +16,10 @@ if TYPE_CHECKING:
     from flext_tap_oracle._models.params import FlextTapOracleModelsParams
 
 
-__all__: tuple[str, ...] = ("FlextTapOracleModelsBase", "FlextTapOracleModelsParams")
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleModelsBase": ".base",
+    "FlextTapOracleModelsParams": ".params",
+}
+__all__ = ("FlextTapOracleModelsBase", "FlextTapOracleModelsParams")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextTapOracleModelsBase": ".base", "FlextTapOracleModelsParams": ".params"},
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapOracleModelsBase",
-        "FlextTapOracleModelsParams",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
