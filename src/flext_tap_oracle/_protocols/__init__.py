@@ -16,21 +16,10 @@ if TYPE_CHECKING:
     from flext_tap_oracle._protocols.params import FlextTapOracleProtocolsParams
 
 
-__all__: tuple[str, ...] = (
-    "FlextTapOracleProtocolsBase",
-    "FlextTapOracleProtocolsParams",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleProtocolsBase": ".base",
+    "FlextTapOracleProtocolsParams": ".params",
+}
+__all__ = ("FlextTapOracleProtocolsBase", "FlextTapOracleProtocolsParams")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleProtocolsBase": ".base",
-        "FlextTapOracleProtocolsParams": ".params",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTapOracleProtocolsBase",
-        "FlextTapOracleProtocolsParams",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
