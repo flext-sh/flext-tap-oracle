@@ -212,7 +212,9 @@ class FlextTapOracleStreams:
                     return {
                         "table_name": self.table_name,
                         "stream_name": self.name,
-                        "column_count": len(columns) if u.list_like(columns) else 0,
+                        "column_count": (
+                            len(columns) if isinstance(columns, (list, tuple)) else 0
+                        ),
                         "oracle_schema": getattr(
                             table,
                             "schema_name",
