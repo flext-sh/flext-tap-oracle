@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/troubleshooting.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:4925a0218a71145bcd139299ff91cd86c49b0d4273ea63dc8c25034540daed80; a hand edit fails make check. -->
+<!-- Projection digest: sha256:4fb70b5be011820cf6f0ac27bc811534ec7ff9785464aa0519a6d2dcd8a16e13; a hand edit fails make check. -->
 
 # flext-tap-oracle - Troubleshooting
 

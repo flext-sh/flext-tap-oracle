@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/using-pydantic.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:95222a8fb2f4bae8fc7701f7379bf3da717292a0bce81a4cd9d05f357b10e62d; a hand edit fails make check. -->
+<!-- Projection digest: sha256:ef86ee979d750c6ca694aa26d7a04e51f58ae7a33b9d410923b58df1f2282fd2; a hand edit fails make check. -->
 
 # flext-tap-oracle - Using Pydantic in FLEXT
 

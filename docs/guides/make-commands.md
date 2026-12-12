@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/make-commands.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:54d3d8eabb974136218219d0c97447c38b29134174ebe2448ff5b27935690250; a hand edit fails make check. -->
+<!-- Projection digest: sha256:8ad23a77ed7d2258d846a201ca13ea4ee5ac06e0632e61bcb08f669227f48052; a hand edit fails make check. -->
 
 # flext-tap-oracle - FLEXT Make Commands
 

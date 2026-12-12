@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/security.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:91bc25fa2778ee117d8433e1f9c8edf2176df194eece6fc6ff8e7c9e9e2ceb9e; a hand edit fails make check. -->
+<!-- Projection digest: sha256:db1afcabcd20b02bf07bae4fa5ee3796317b76b12851634f0d8ab9372bb1710f; a hand edit fails make check. -->
 
 # flext-tap-oracle - Security Guide
 

@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/onboarding.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:b663e723c79de7508ae74c0bbcf6fcab8d0006934a906776eaa5993da336992d; a hand edit fails make check. -->
+<!-- Projection digest: sha256:5fdaf95432634397281a7a7e9bf02aadf03d64136d69c00334ccb848881cb812; a hand edit fails make check. -->
 
 # flext-tap-oracle - Onboarding
 

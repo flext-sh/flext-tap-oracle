@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/using-flext-cli.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:843923910bc2b74c5870902bf488a894b7f0082aa45261bca16cfc40fae025f4; a hand edit fails make check. -->
+<!-- Projection digest: sha256:4c6e9ef1de5ea6a72432bd2ec95f682d57df7b1a428565a66457b40f62889b85; a hand edit fails make check. -->
 
 # flext-tap-oracle - Using flext-cli
 

@@ -1,6 +1,6 @@
 <!-- AUTO-GENERATED FILE — regenerate through `make check` from the workspace root. -->
 <!-- Source of truth: `<workspace-root>/docs/guides/lazy-adapter-pattern.md`; adjust that workspace source, never this member projection. -->
-<!-- Projection digest: sha256:3ed453d80df9e9743e3af66c7ce0258a87106f071a3f6827e46c22f764473993; a hand edit fails make check. -->
+<!-- Projection digest: sha256:9e454edf6bc12af5b1665f22454d83db5bffa5f327d72750ea1cb01c342b9e94; a hand edit fails make check. -->
 
 # flext-tap-oracle - Lazy Adapter Pattern for Heavy Third-Party Libraries
 
