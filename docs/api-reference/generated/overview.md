@@ -20,14 +20,13 @@
 - Project class: `integration`
 - Keywords: `database`, `enterprise`, `etl`, `flext`, `integration`, `oracle`, `singer`,
   `tap`
-- Main facades: `FlextTapOracleConfig`, `FlextTapOracleConstants`,
-  `FlextTapOracleModels`, `FlextTapOracleProtocols`, `FlextTapOracleService`,
-  `FlextTapOracleSettings`, `FlextTapOracleStreams`, `FlextTapOracleTypes` (+2 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTapOracleConfig`, `FlextTapOracleConstants`,
-  `FlextTapOracleModels`, `FlextTapOracleProtocols`, `FlextTapOracleService`,
-  `FlextTapOracleSettings`, `FlextTapOracleStreams`, `FlextTapOracleTypes`,
-  `FlextTapOracleUtilities`, `FlextTapOracleVersion` (+4 more)
+- Main facades: `FlextTapOracleVersion`, `FlextTapOracleConfig`,
+  `FlextTapOracleSettings`, `FlextTapOracleService`, `FlextTapOracleConstants`,
+  `FlextTapOracleModels`, `FlextTapOracleProtocols`, `FlextTapOracleStreams` (+2 more)
+- Alias exports: `c`, `m`, `p`, `t`, `u`, `e`, `d`, `h`, `r`, `s`, `x`
+- Public symbol exports: `FlextTapOracleVersion`, `FlextTapOracleConfig`, `config`,
+  `FlextTapOracleSettings`, `settings`, `FlextTapOracleService`, `tap_oracle`, `main`,
+  `FlextTapOracleConstants`, `FlextTapOracleModels` (+4 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 

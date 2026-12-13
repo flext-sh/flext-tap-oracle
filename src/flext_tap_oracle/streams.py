@@ -208,16 +208,11 @@ class FlextTapOracleStreams:
                 )
                 if table_metadata_result.success:
                     table = table_metadata_result.value
-                    columns = getattr(table, "columns", [])
                     return {
                         "table_name": self.table_name,
                         "stream_name": self.name,
-                        "column_count": len(columns) if u.list_like(columns) else 0,
-                        "oracle_schema": getattr(
-                            table,
-                            "schema_name",
-                            c.TapOracle.DEFAULT_OPERATION_NAME,
-                        ),
+                        "column_count": len(table.columns),
+                        "oracle_schema": table.schema_name,
                         "table_type": getattr(table, "table_type", "TABLE"),
                     }
             except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:

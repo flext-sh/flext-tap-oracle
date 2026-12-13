@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Tests package.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -37,11 +37,49 @@ if TYPE_CHECKING:
     from tests.protocols import TestsFlextTapOracleProtocols, p
     from tests.settings import TestsFlextTapOracleSettings
     from tests.typings import TestsFlextTapOracleTypes, t
-    from tests.unit import TestsFlextTapOracleEnterpriseTap
     from tests.utilities import TestsFlextTapOracleUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleConfig": "flext_tap_oracle",
+    "FlextTapOracleConstants": "flext_tap_oracle",
+    "FlextTapOracleModels": "flext_tap_oracle",
+    "FlextTapOracleProtocols": "flext_tap_oracle",
+    "FlextTapOracleService": "flext_tap_oracle",
+    "FlextTapOracleSettings": "flext_tap_oracle",
+    "FlextTapOracleStreams": "flext_tap_oracle",
+    "FlextTapOracleTypes": "flext_tap_oracle",
+    "FlextTapOracleUtilities": "flext_tap_oracle",
+    "FlextTapOracleVersion": "flext_tap_oracle",
+    "TestsFlextTapOracleConstants": ".constants",
+    "TestsFlextTapOracleModels": ".models",
+    "TestsFlextTapOracleProtocols": ".protocols",
+    "TestsFlextTapOracleServiceBase": ".base",
+    "TestsFlextTapOracleSettings": ".settings",
+    "TestsFlextTapOracleTypes": ".typings",
+    "TestsFlextTapOracleUtilities": ".utilities",
+    "api": "flext_tests",
+    "c": ".constants",
+    "config": "flext_tap_oracle",
+    "d": "flext_tests",
+    "e": "flext_db_oracle",
+    "h": "flext_tests",
+    "m": ".models",
+    "main": "flext_tap_oracle",
+    "p": ".protocols",
+    "r": "flext_tests",
+    "s": ".base",
+    "settings": "flext_tap_oracle",
+    "t": ".typings",
+    "tap_oracle": "flext_tap_oracle",
+    "td": "flext_tests",
+    "tf": "flext_tests",
+    "tk": "flext_tests",
+    "tm": "flext_tests",
+    "u": ".utilities",
+    "x": "flext_tests",
+}
+__all__ = (
     "FlextTapOracleConfig",
     "FlextTapOracleConstants",
     "FlextTapOracleModels",
@@ -53,7 +91,6 @@ __all__: tuple[str, ...] = (
     "FlextTapOracleUtilities",
     "FlextTapOracleVersion",
     "TestsFlextTapOracleConstants",
-    "TestsFlextTapOracleEnterpriseTap",
     "TestsFlextTapOracleModels",
     "TestsFlextTapOracleProtocols",
     "TestsFlextTapOracleServiceBase",
@@ -82,48 +119,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleConfig": "flext_tap_oracle",
-        "FlextTapOracleConstants": "flext_tap_oracle",
-        "FlextTapOracleModels": "flext_tap_oracle",
-        "FlextTapOracleProtocols": "flext_tap_oracle",
-        "FlextTapOracleService": "flext_tap_oracle",
-        "FlextTapOracleSettings": "flext_tap_oracle",
-        "FlextTapOracleStreams": "flext_tap_oracle",
-        "FlextTapOracleTypes": "flext_tap_oracle",
-        "FlextTapOracleUtilities": "flext_tap_oracle",
-        "FlextTapOracleVersion": "flext_tap_oracle",
-        "TestsFlextTapOracleConstants": ".constants",
-        "TestsFlextTapOracleEnterpriseTap": ".unit",
-        "TestsFlextTapOracleModels": ".models",
-        "TestsFlextTapOracleProtocols": ".protocols",
-        "TestsFlextTapOracleServiceBase": ".base",
-        "TestsFlextTapOracleSettings": ".settings",
-        "TestsFlextTapOracleTypes": ".typings",
-        "TestsFlextTapOracleUtilities": ".utilities",
-        "api": "flext_tests",
-        "c": ".constants",
-        "config": "flext_tap_oracle",
-        "d": "flext_tests",
-        "e": "flext_db_oracle",
-        "h": "flext_tests",
-        "m": ".models",
-        "main": "flext_tap_oracle",
-        "p": ".protocols",
-        "r": "flext_tests",
-        "s": ".base",
-        "settings": "flext_tap_oracle",
-        "t": ".typings",
-        "tap_oracle": "flext_tap_oracle",
-        "td": "flext_tests",
-        "tf": "flext_tests",
-        "tk": "flext_tests",
-        "tm": "flext_tests",
-        "u": ".utilities",
-        "x": "flext_tests",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

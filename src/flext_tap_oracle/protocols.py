@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Singer Oracle tap protocols for FLEXT ecosystem.
 
 Only ``TapOracle.Tap`` (consumed by ``streams.py``) and
@@ -17,8 +17,6 @@ from flext_meltano import FlextMeltanoProtocols
 
 from flext_tap_oracle._protocols import (
     FlextTapOracleProtocolsBase,
-    FlextTapOracleProtocolsGeneratedModelsDomainEvent,
-    FlextTapOracleProtocolsGeneratedModelsEntity,
     FlextTapOracleProtocolsParams,
 )
 
@@ -28,8 +26,6 @@ class FlextTapOracleProtocols(FlextMeltanoProtocols, FlextDbOracleProtocols):
 
     class TapOracle(
         FlextTapOracleProtocolsBase,
-        FlextTapOracleProtocolsGeneratedModelsDomainEvent,
-        FlextTapOracleProtocolsGeneratedModelsEntity,
         FlextTapOracleProtocolsParams,
     ):
         """Singer Tap Oracle structural protocols (consumer surface)."""

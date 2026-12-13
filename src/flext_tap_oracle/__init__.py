@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Flext Tap Oracle package.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -38,7 +38,42 @@ if TYPE_CHECKING:
     from flext_tap_oracle.utilities import FlextTapOracleUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleConfig": "._config",
+    "FlextTapOracleConstants": ".constants",
+    "FlextTapOracleModels": ".models",
+    "FlextTapOracleProtocols": ".protocols",
+    "FlextTapOracleService": ".api",
+    "FlextTapOracleSettings": "._settings",
+    "FlextTapOracleStreams": ".streams",
+    "FlextTapOracleTypes": ".typings",
+    "FlextTapOracleUtilities": ".utilities",
+    "FlextTapOracleVersion": ".__version__",
+    "__author__": ".__version__",
+    "__author_email__": ".__version__",
+    "__description__": ".__version__",
+    "__license__": ".__version__",
+    "__title__": ".__version__",
+    "__url__": ".__version__",
+    "__version__": ".__version__",
+    "__version_info__": ".__version__",
+    "c": ".constants",
+    "config": "._config",
+    "d": "flext_meltano",
+    "e": "flext_db_oracle",
+    "h": "flext_meltano",
+    "m": ".models",
+    "main": ".cli",
+    "p": ".protocols",
+    "r": "flext_meltano",
+    "s": "flext_meltano",
+    "settings": "._settings",
+    "t": ".typings",
+    "tap_oracle": ".api",
+    "u": ".utilities",
+    "x": "flext_meltano",
+}
+__all__ = (
     "FlextTapOracleConfig",
     "FlextTapOracleConstants",
     "FlextTapOracleModels",
@@ -74,45 +109,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTapOracleConfig": "._config",
-        "FlextTapOracleConstants": ".constants",
-        "FlextTapOracleModels": ".models",
-        "FlextTapOracleProtocols": ".protocols",
-        "FlextTapOracleService": ".api",
-        "FlextTapOracleSettings": "._settings",
-        "FlextTapOracleStreams": ".streams",
-        "FlextTapOracleTypes": ".typings",
-        "FlextTapOracleUtilities": ".utilities",
-        "FlextTapOracleVersion": ".__version__",
-        "__author__": ".__version__",
-        "__author_email__": ".__version__",
-        "__description__": ".__version__",
-        "__license__": ".__version__",
-        "__title__": ".__version__",
-        "__url__": ".__version__",
-        "__version_info__": ".__version__",
-        "c": ".constants",
-        "config": "._config",
-        "d": "flext_meltano",
-        "e": "flext_db_oracle",
-        "h": "flext_meltano",
-        "m": ".models",
-        "main": ".cli",
-        "p": ".protocols",
-        "r": "flext_meltano",
-        "s": "flext_meltano",
-        "settings": "._settings",
-        "t": ".typings",
-        "tap_oracle": ".api",
-        "u": ".utilities",
-        "x": "flext_meltano",
-    },
-    public_exports=__all__,
-)
-
-if not TYPE_CHECKING:
-    from flext_tap_oracle.__version__ import __version__
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

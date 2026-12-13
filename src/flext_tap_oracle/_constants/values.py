@@ -21,6 +21,7 @@ class FlextTapOracleConstantsValues:
     class TapOracle:
         """Tap Oracle scalar constants."""
 
+        TAP_NAME: ClassVar[str] = "tap-oracle"
         MAX_IDENTIFIER_LENGTH: ClassVar[int] = 255
         DEFAULT_STREAM_PREFIX: ClassVar[str] = "oracle"
         DEFAULT_OPERATION_NAME: ClassVar[str] = "unknown"

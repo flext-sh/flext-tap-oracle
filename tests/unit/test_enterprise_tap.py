@@ -13,10 +13,12 @@ from flext_tap_oracle import (
     FlextTapOracleService,
     FlextTapOracleSettings,
     FlextTapOracleStreams,
+    __version__,
     config,
     settings,
 )
-from tests import m, tm
+from flext_tap_oracle.cli import main
+from tests import m, t, tm, u
 
 
 class TestsFlextTapOracleEnterpriseTap:
@@ -69,6 +71,21 @@ class TestsFlextTapOracleEnterpriseTap:
 
         tm.ok(result)
         tm.that(result.unwrap().get("service"), eq=tap_oracle_service.tap_name)
+
+    @staticmethod
+    def test_console_reports_native_singer_metadata(
+        capsys: t.Tests.CaptureFixture[str],
+        tap_oracle_service: FlextTapOracleService,
+    ) -> None:
+        """Render help and Singer metadata without an Oracle connection."""
+        tm.that(main(["--help"]), eq=0)
+        tm.that(capsys.readouterr().out, has="--discover")
+
+        tm.that(main(["--about", "--format", "json"]), eq=0)
+        metadata = u.json_dict_adapter().validate_json(capsys.readouterr().out)
+        tm.that(metadata["name"], eq=tap_oracle_service.tap_name)
+        tm.that(metadata["version"], eq=__version__)
+        tm.that(metadata["capabilities"], has="about")
 
     @staticmethod
     def test_stream_transform_preserves_numeric_and_converts_oracle_lobs() -> None:
