@@ -46,7 +46,23 @@ class FlextTapOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
         )
 
 
-settings: FlextTapOracleSettings = FlextTapOracleSettings.fetch_global()
-"""Pre-instantiated settings singleton — ``from flext_tap_oracle import settings``."""
+if TYPE_CHECKING:
+    settings: FlextTapOracleSettings
+
+
+def __getattr__(name: str) -> FlextTapOracleSettings:
+    """Resolve the settings singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "settings":
+        return FlextTapOracleSettings.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapOracleSettings", "settings"]
