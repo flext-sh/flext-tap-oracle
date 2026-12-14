@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING, Annotated, Never, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
-from flext_tap_oracle import FlextTapOracleSettings, c, m, p, t
+from flext_tap_oracle import c, m, p, t
+
+if TYPE_CHECKING:
+    from flext_tap_oracle import FlextTapOracleSettings
 
 
 class FlextTapOracleService(FlextMeltanoTapServiceBase):
