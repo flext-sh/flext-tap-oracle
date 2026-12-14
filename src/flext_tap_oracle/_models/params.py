@@ -6,10 +6,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated, Self
+from typing import TYPE_CHECKING, Annotated
 
 from flext_core import m
 from flext_meltano import FlextMeltanoModels
+
+if TYPE_CHECKING:
+    from typing import Self
+
 
 if TYPE_CHECKING:
     from flext_tap_oracle import t

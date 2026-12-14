@@ -12,11 +12,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated, Never, override
+from typing import TYPE_CHECKING, Annotated, Never, override
 
 from flext_meltano import FlextMeltanoTapServiceBase
 
-from flext_tap_oracle import FlextTapOracleSettings, c, m, p, t
+from flext_tap_oracle import c, m, p, t
+
+if TYPE_CHECKING:
+    from flext_tap_oracle import FlextTapOracleSettings
 
 
 class FlextTapOracleService(FlextMeltanoTapServiceBase):
@@ -52,7 +55,23 @@ class FlextTapOracleService(FlextMeltanoTapServiceBase):
         raise TypeError(msg)
 
 
-tap_oracle: FlextTapOracleService = FlextTapOracleService.fetch_global()
-"""Process-wide tap-oracle facade singleton resolved from the global container."""
+if TYPE_CHECKING:
+    tap_oracle: FlextTapOracleService
+
+
+def __getattr__(name: str) -> FlextTapOracleService:
+    """Resolve the tap_oracle singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "tap_oracle":
+        return FlextTapOracleService.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTapOracleService", "tap_oracle"]

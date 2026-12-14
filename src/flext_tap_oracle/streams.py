@@ -9,10 +9,14 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, MutableMapping, Sequence
+from collections.abc import MutableMapping, Sequence
 from typing import TYPE_CHECKING
 
 from flext_tap_oracle import c, p, t, u
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Mapping
+
 
 if TYPE_CHECKING:
     from flext_db_oracle import FlextDbOracleApi
