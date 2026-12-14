@@ -21,8 +21,6 @@ from flext_tap_oracle import c, p
 class FlextTapOracleUtilitiesClient:
     """Mixin providing Oracle tap client utility methods."""
 
-    logger = u.fetch_logger(__name__)
-
     @staticmethod
     def tap_oracle_client_discover_tables(
         oracle_api: FlextDbOracleApi,
@@ -44,14 +42,14 @@ class FlextTapOracleUtilitiesClient:
             Sequence[FlextDbOracleModels.DbOracle.Table]
         ]:
             target_schema = schema_name or "USER"
-            FlextTapOracleUtilitiesClient.logger.info(
+            u.fetch_logger(__name__).info(
                 "Discovering Oracle tables in schema: %s",
                 target_schema,
             )
             tables_result = oracle_api.fetch_tables(schema=target_schema)
             if tables_result.failure:
                 error_msg = tables_result.error or "Table discovery failed"
-                FlextTapOracleUtilitiesClient.logger.warning(
+                u.fetch_logger(__name__).warning(
                     "Oracle table discovery failed: %s",
                     error_msg,
                 )
@@ -67,7 +65,7 @@ class FlextTapOracleUtilitiesClient:
                 for name in table_names
             ]
 
-            FlextTapOracleUtilitiesClient.logger.info(
+            u.fetch_logger(__name__).info(
                 "Discovered %d Oracle tables in schema %s",
                 len(tables),
                 target_schema,
@@ -77,7 +75,7 @@ class FlextTapOracleUtilitiesClient:
         try:
             return _run_tap_oracle_client_discover_tables()
         except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
-            FlextTapOracleUtilitiesClient.logger.exception(
+            u.fetch_logger(__name__).exception(
                 "Oracle table discovery error",
             )
             return r[Sequence[FlextDbOracleModels.DbOracle.Table]].fail(
@@ -99,16 +97,16 @@ class FlextTapOracleUtilitiesClient:
         """
 
         def _run_tap_oracle_client_test_connection() -> p.Result[bool]:
-            FlextTapOracleUtilitiesClient.logger.info("Testing Oracle connection")
+            u.fetch_logger(__name__).info("Testing Oracle connection")
             test_result = oracle_api.test_connection()
             if test_result.success:
-                FlextTapOracleUtilitiesClient.logger.info(
+                u.fetch_logger(__name__).info(
                     "Oracle connection test successful",
                 )
                 return r[bool].ok(value=True)
 
             error_msg = test_result.error or "Connection test failed"
-            FlextTapOracleUtilitiesClient.logger.error(
+            u.fetch_logger(__name__).error(
                 "Oracle connection test failed: %s",
                 error_msg,
             )
@@ -117,7 +115,7 @@ class FlextTapOracleUtilitiesClient:
         try:
             return _run_tap_oracle_client_test_connection()
         except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
-            FlextTapOracleUtilitiesClient.logger.exception(
+            u.fetch_logger(__name__).exception(
                 "Oracle connection test error",
             )
             return r[bool].fail(f"Connection test error: {exc}", exception=exc)
@@ -161,7 +159,7 @@ class FlextTapOracleUtilitiesClient:
         """
 
         def _run_tap_oracle_client_initialize_tap() -> p.Result[bool]:
-            FlextTapOracleUtilitiesClient.logger.info(
+            u.fetch_logger(__name__).info(
                 "Initializing Oracle tap service",
             )
             connection_result = (
@@ -181,7 +179,7 @@ class FlextTapOracleUtilitiesClient:
             if discovery_result.failure:
                 return r[bool].fail_op("Table discovery", discovery_result.error)
 
-            FlextTapOracleUtilitiesClient.logger.info(
+            u.fetch_logger(__name__).info(
                 "Oracle tap initialization completed successfully",
             )
             return r[bool].ok(value=True)
@@ -189,7 +187,7 @@ class FlextTapOracleUtilitiesClient:
         try:
             return _run_tap_oracle_client_initialize_tap()
         except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
-            FlextTapOracleUtilitiesClient.logger.exception(
+            u.fetch_logger(__name__).exception(
                 "Oracle tap initialization failed",
             )
             return r[bool].fail_op("Initialization", exc)
