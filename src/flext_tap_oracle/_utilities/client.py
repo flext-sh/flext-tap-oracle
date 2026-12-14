@@ -11,18 +11,24 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import TYPE_CHECKING
 
-from flext_db_oracle import FlextDbOracleApi, FlextDbOracleModels
-from flext_meltano import e, r, u
+from flext_db_oracle import FlextDbOracleModels
+from flext_meltano import r, u
 
-from flext_tap_oracle import c, p
+import flext_tap_oracle
+
+if TYPE_CHECKING:
+    from flext_db_oracle import FlextDbOracleApi
+
+    from flext_tap_oracle import p
 
 
 class FlextTapOracleUtilitiesClient:
     """Mixin providing Oracle tap client utility methods."""
 
     @staticmethod
-    def tap_oracle_client_discover_tables(
+    def _tap_oracle_client_discover_tables(
         oracle_api: FlextDbOracleApi,
         schema_name: str | None = None,
     ) -> p.Result[Sequence[FlextDbOracleModels.DbOracle.Table]]:
@@ -74,7 +80,7 @@ class FlextTapOracleUtilitiesClient:
 
         try:
             return _run_tap_oracle_client_discover_tables()
-        except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
+        except flext_tap_oracle.c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
             u.fetch_logger(__name__).exception(
                 "Oracle table discovery error",
             )
@@ -83,7 +89,7 @@ class FlextTapOracleUtilitiesClient:
             )
 
     @staticmethod
-    def tap_oracle_client_test_connection(
+    def _tap_oracle_client_test_connection(
         oracle_api: FlextDbOracleApi,
     ) -> p.Result[bool]:
         """Execute Oracle connection test using Layer 2 flext-db-oracle API.
@@ -114,83 +120,11 @@ class FlextTapOracleUtilitiesClient:
 
         try:
             return _run_tap_oracle_client_test_connection()
-        except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
+        except flext_tap_oracle.c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
             u.fetch_logger(__name__).exception(
                 "Oracle connection test error",
             )
             return r[bool].fail(f"Connection test error: {exc}", exception=exc)
-
-    @staticmethod
-    def tap_oracle_client_filter_tables(
-        discovered_tables: Sequence[FlextDbOracleModels.DbOracle.Table],
-    ) -> p.Result[Sequence[str]]:
-        """Return discovered Oracle table names.
-
-        Args:
-            discovered_tables: Discovered Oracle tables to take names from.
-
-        Returns:
-            The resulting ``p.Result[Sequence[str]]``.
-
-        FlextTapOracleSettings exposes no ``tables_filter`` / ``exclude_tables``
-        fields, so the previous filter branches were unreachable — kept signature
-        for stable API.
-
-        """
-        if not discovered_tables:
-            return e.fail_not_found("oracle_tables", "discovered")
-        return r[Sequence[str]].ok([table.name for table in discovered_tables])
-
-    @staticmethod
-    def tap_oracle_client_initialize_tap(
-        oracle_api: FlextDbOracleApi,
-        schema_name: str | None = None,
-    ) -> p.Result[bool]:
-        """Initialize Oracle tap by testing connection and discovering tables.
-
-        Args:
-            oracle_api: flext-db-oracle API facade used for the checks.
-            schema_name: Optional schema to discover; defaults to the
-                database ``USER`` schema.
-
-        Returns:
-            The resulting ``p.Result[bool]``.
-
-        """
-
-        def _run_tap_oracle_client_initialize_tap() -> p.Result[bool]:
-            u.fetch_logger(__name__).info(
-                "Initializing Oracle tap service",
-            )
-            connection_result = (
-                FlextTapOracleUtilitiesClient.tap_oracle_client_test_connection(
-                    oracle_api,
-                )
-            )
-            if connection_result.failure:
-                return r[bool].fail_op("Connection test", connection_result.error)
-
-            discovery_result = (
-                FlextTapOracleUtilitiesClient.tap_oracle_client_discover_tables(
-                    oracle_api,
-                    schema_name,
-                )
-            )
-            if discovery_result.failure:
-                return r[bool].fail_op("Table discovery", discovery_result.error)
-
-            u.fetch_logger(__name__).info(
-                "Oracle tap initialization completed successfully",
-            )
-            return r[bool].ok(value=True)
-
-        try:
-            return _run_tap_oracle_client_initialize_tap()
-        except c.Meltano.SINGER_SAFE_EXCEPTIONS as exc:
-            u.fetch_logger(__name__).exception(
-                "Oracle tap initialization failed",
-            )
-            return r[bool].fail_op("Initialization", exc)
 
 
 __all__: list[str] = ["FlextTapOracleUtilitiesClient"]
