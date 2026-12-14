@@ -14,6 +14,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
+import flext_meltano
 from flext_meltano.services import FlextMeltanoDeclarativeTap
 
 from flext_tap_oracle import FlextTapOracleSettings, __title__, c, e, m, p, r, t, u
@@ -300,7 +301,7 @@ class FlextTapOracleCli:
         command_args = sys.argv[1:] if args is None else args
         if any(flag in command_args for flag in ("--help", "--about", "--version")):
 
-            class OracleTapMetadata(m.Meltano.SingerTapBase):
+            class OracleTapMetadata(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
                 """Oracle tap identity and settings for Singer metadata commands."""
 
                 name = c.TapOracle.TAP_NAME
