@@ -55,8 +55,8 @@ class FlextTapOracleService(FlextMeltanoTapServiceBase):
         raise TypeError(msg)
 
 
-if TYPE_CHECKING:
-    tap_oracle: FlextTapOracleService
+tap_oracle: FlextTapOracleService
+"""The process-wide tap_oracle facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextTapOracleService:
