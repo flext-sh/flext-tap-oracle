@@ -13,8 +13,7 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
-from flext_meltano import FlextMeltanoSingerSdk
-from flext_meltano.services import FlextMeltanoDeclarativeTap
+from flext_meltano import FlextMeltanoDeclarativeTap, FlextMeltanoSingerSdk
 
 from flext_tap_oracle import FlextTapOracleSettings, __title__, c, e, m, r, t, u
 
