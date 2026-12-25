@@ -15,13 +15,13 @@ from typing import TYPE_CHECKING, Annotated, ClassVar
 
 from flext_core import FlextSettingsConfig
 from flext_db_oracle import FlextDbOracleSettings
-from flext_meltano import FlextMeltanoSettings, m, t
+from flext_meltano import FlextMeltanoSettings, m
 
 
 class FlextTapOracleSettings(FlextDbOracleSettings, FlextMeltanoSettings):
     """Oracle tap settings; connection via ``DbOracle.*``, knobs via ``TapOracle.*``."""
 
-    model_config: ClassVar[t.SettingsConfigDict] = (
+    model_config: ClassVar[FlextSettingsConfig.SettingsConfigDict] = (
         FlextSettingsConfig.SettingsConfigDict(
             env_prefix="FLEXT_TAP_ORACLE_", env_nested_delimiter="__", extra="ignore"
         )
