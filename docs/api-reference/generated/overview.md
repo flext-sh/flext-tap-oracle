@@ -1,12 +1,12 @@
 # flext-tap-oracle API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Package: `flext_tap_oracle`
 - Version: `0.12.0`
@@ -22,11 +22,11 @@
   `tap`
 - Main facades: `FlextTapOracleVersion`, `FlextTapOracleConfig`,
   `FlextTapOracleSettings`, `FlextTapOracleService`, `FlextTapOracleConstants`,
-  `FlextTapOracleModels`, `FlextTapOracleProtocols`, `FlextTapOracleStreams` (+2 more)
+  `FlextTapOracleModels`, `FlextTapOracleProtocols`, `FlextTapOracleStreams` (+3 more)
 - Alias exports: `c`, `m`, `p`, `t`, `u`, `e`, `d`, `h`, `r`, `s`, `x`
 - Public symbol exports: `FlextTapOracleVersion`, `FlextTapOracleConfig`, `config`,
   `FlextTapOracleSettings`, `settings`, `FlextTapOracleService`, `tap_oracle`, `main`,
-  `FlextTapOracleConstants`, `FlextTapOracleModels` (+4 more)
+  `FlextTapOracleConstants`, `FlextTapOracleModels` (+5 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 

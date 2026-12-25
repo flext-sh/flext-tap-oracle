@@ -6,29 +6,30 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
-import flext_tap_oracle
-from flext_tap_oracle import (
+from tests import (
     FlextTapOracleConfig,
     FlextTapOracleService,
     FlextTapOracleSettings,
+    config,
+    settings,
 )
 
 
-@flext_infra.FlextInfraTestRunner.nodes.fixture
+@FlextInfraTestRunner.nodes.fixture
 def tap_oracle_settings() -> FlextTapOracleSettings:
     """Return the settings singleton consumed by the runtime facade."""
-    return flext_tap_oracle.settings
+    return settings
 
 
-@flext_infra.FlextInfraTestRunner.nodes.fixture
+@FlextInfraTestRunner.nodes.fixture
 def tap_oracle_config() -> FlextTapOracleConfig:
     """Return the validated public configuration singleton."""
-    return flext_tap_oracle.config
+    return config
 
 
-@flext_infra.FlextInfraTestRunner.nodes.fixture
+@FlextInfraTestRunner.nodes.fixture
 def tap_oracle_service(
     tap_oracle_settings: FlextTapOracleSettings,
 ) -> FlextTapOracleService:

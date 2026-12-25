@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from flext_tap_oracle.tap import FlextTapOracleCli
+from flext_tap_oracle import FlextTapOracleCli
 
 if TYPE_CHECKING:
     from collections.abc import Sequence

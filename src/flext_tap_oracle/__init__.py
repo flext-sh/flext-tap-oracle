@@ -34,11 +34,13 @@ if TYPE_CHECKING:
     from flext_tap_oracle.models import FlextTapOracleModels, m
     from flext_tap_oracle.protocols import FlextTapOracleProtocols, p
     from flext_tap_oracle.streams import FlextTapOracleStreams
+    from flext_tap_oracle.tap import FlextTapOracleCli
     from flext_tap_oracle.typings import FlextTapOracleTypes, t
     from flext_tap_oracle.utilities import FlextTapOracleUtilities, u
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleCli": ".tap",
     "FlextTapOracleConfig": "._config",
     "FlextTapOracleConstants": ".constants",
     "FlextTapOracleModels": ".models",
@@ -74,6 +76,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "x": "flext_meltano",
 }
 __all__ = (
+    "FlextTapOracleCli",
     "FlextTapOracleConfig",
     "FlextTapOracleConstants",
     "FlextTapOracleModels",

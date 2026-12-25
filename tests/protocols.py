@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsProtocols
 
-from flext_tap_oracle import FlextTapOracleProtocols
+from tests import FlextTapOracleProtocols
 
 
 class TestsFlextTapOracleProtocols(FlextTestsProtocols, FlextTapOracleProtocols):

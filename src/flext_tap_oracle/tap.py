@@ -13,11 +13,10 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, ClassVar
 
-import flext_meltano
+from flext_meltano import FlextMeltanoSingerSdk
 from flext_meltano.services import FlextMeltanoDeclarativeTap
 
-import flext_tap_oracle
-from flext_tap_oracle import FlextTapOracleSettings, __title__, c, t, u
+from flext_tap_oracle import FlextTapOracleSettings, __title__, c, e, m, r, t, u
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -60,12 +59,12 @@ class FlextTapOracleCli:
 
             def _run_execute() -> p.Result[t.JsonMapping]:
                 if not self.params.config_file:
-                    return flext_tap_oracle.r[t.JsonMapping].fail(
+                    return r[t.JsonMapping].fail(
                         "Configuration file is required for discovery",
                     )
                 config_read = u.Cli.files_read_text(Path(self.params.config_file))
                 if config_read.failure:
-                    return flext_tap_oracle.r[t.JsonMapping].fail(
+                    return r[t.JsonMapping].fail(
                         f"Discovery error: {config_read.error}",
                     )
                 config_data: str = config_read.value
@@ -83,23 +82,21 @@ class FlextTapOracleCli:
                     catalog_write = u.Cli.json_write(
                         output_path,
                         catalog_dict,
-                        options=flext_tap_oracle.m.Cli.JsonWriteOptions(indent=2),
+                        options=m.Cli.JsonWriteOptions(indent=2),
                     )
                     if catalog_write.failure:
-                        return flext_tap_oracle.r[t.JsonMapping].fail(
+                        return r[t.JsonMapping].fail(
                             f"Catalog write error: {catalog_write.error}",
                         )
                     u.log("Catalog written to %s", output_path)
                 u.log("Oracle schema discovery completed")
-                return flext_tap_oracle.r[t.JsonMapping].ok(catalog_dict)
+                return r[t.JsonMapping].ok(catalog_dict)
 
             try:
                 return _run_execute()
             except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
                 FlextTapOracleCli.logger.exception("Oracle discovery failed")
-                return flext_tap_oracle.r[t.JsonMapping].fail(
-                    f"Discovery error: {e}", exception=e
-                )
+                return r[t.JsonMapping].fail(f"Discovery error: {e}", exception=e)
 
         def validate_business_rules(self) -> p.Result[bool]:
             """Validate business rules for Oracle tap discovery.
@@ -109,12 +106,12 @@ class FlextTapOracleCli:
 
             """
             if self.params.config_file and (not Path(self.params.config_file).exists()):
-                return flext_tap_oracle.e.fail_not_found(
+                return e.fail_not_found(
                     "Configuration file",
                     self.params.config_file,
-                    result_type=flext_tap_oracle.r[bool],
+                    result_type=r[bool],
                 )
-            return flext_tap_oracle.r[bool].ok(value=True)
+            return r[bool].ok(value=True)
 
     class FlextTapOracleSyncCommand:
         """Oracle tap sync command using flext-meltano patterns."""
@@ -139,20 +136,18 @@ class FlextTapOracleCli:
 
             def _run_execute() -> p.Result[t.JsonMapping]:
                 if not self.params.config_file:
-                    return flext_tap_oracle.r[t.JsonMapping].fail(
+                    return r[t.JsonMapping].fail(
                         "Configuration file is required for sync",
                     )
                 config_read = u.Cli.files_read_text(Path(self.params.config_file))
                 if config_read.failure:
-                    return flext_tap_oracle.r[t.JsonMapping].fail(
-                        f"Sync error: {config_read.error}"
-                    )
+                    return r[t.JsonMapping].fail(f"Sync error: {config_read.error}")
                 config_data: str = config_read.value
                 FlextTapOracleSettings.model_validate_json(config_data)
                 if self.params.catalog_file:
                     catalog_read = u.Cli.files_read_text(Path(self.params.catalog_file))
                     if catalog_read.failure:
-                        return flext_tap_oracle.r[t.JsonMapping].fail(
+                        return r[t.JsonMapping].fail(
                             f"Sync error: {catalog_read.error}",
                         )
                     u.log(
@@ -162,9 +157,7 @@ class FlextTapOracleCli:
                 if self.params.state_file:
                     state_read = u.Cli.files_read_text(Path(self.params.state_file))
                     if state_read.failure:
-                        return flext_tap_oracle.r[t.JsonMapping].fail(
-                            f"Sync error: {state_read.error}"
-                        )
+                        return r[t.JsonMapping].fail(f"Sync error: {state_read.error}")
                     u.log("Loaded state from %s", self.params.state_file)
                 u.log("Preparing extraction from Oracle database...")
                 schema_name = "USER"
@@ -179,15 +172,13 @@ class FlextTapOracleCli:
                     schema_name,
                     record_count,
                 )
-                return flext_tap_oracle.r[t.JsonMapping].ok(result_data)
+                return r[t.JsonMapping].ok(result_data)
 
             try:
                 return _run_execute()
             except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
                 u.log("Oracle sync failed", level="exception")
-                return flext_tap_oracle.r[t.JsonMapping].fail(
-                    f"Sync error: {e}", exception=e
-                )
+                return r[t.JsonMapping].fail(f"Sync error: {e}", exception=e)
 
         def validate_business_rules(self) -> p.Result[bool]:
             """Validate business rules for Oracle tap sync.
@@ -197,26 +188,26 @@ class FlextTapOracleCli:
 
             """
             if self.params.config_file and (not Path(self.params.config_file).exists()):
-                return flext_tap_oracle.e.fail_not_found(
+                return e.fail_not_found(
                     "Configuration file",
                     self.params.config_file,
-                    result_type=flext_tap_oracle.r[bool],
+                    result_type=r[bool],
                 )
             if self.params.catalog_file and (
                 not Path(self.params.catalog_file).exists()
             ):
-                return flext_tap_oracle.e.fail_not_found(
+                return e.fail_not_found(
                     "Catalog file",
                     self.params.catalog_file,
-                    result_type=flext_tap_oracle.r[bool],
+                    result_type=r[bool],
                 )
             if self.params.state_file and (not Path(self.params.state_file).exists()):
-                return flext_tap_oracle.e.fail_not_found(
+                return e.fail_not_found(
                     "State file",
                     self.params.state_file,
-                    result_type=flext_tap_oracle.r[bool],
+                    result_type=r[bool],
                 )
-            return flext_tap_oracle.r[bool].ok(value=True)
+            return r[bool].ok(value=True)
 
     @staticmethod
     def run_tap_command[TParams](
@@ -250,15 +241,15 @@ class FlextTapOracleCli:
                     operation_name,
                     error_message,
                 )
-                return flext_tap_oracle.r[t.JsonValue].fail(error_message)
-            return flext_tap_oracle.r[t.JsonValue].ok(value=True)
+                return r[t.JsonValue].fail(error_message)
+            return r[t.JsonValue].ok(value=True)
 
         try:
             return _run_run_tap_command()
         except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
             error_message = f"{operation_name} error: {e}"
             FlextTapOracleCli.logger.exception(error_message)
-            return flext_tap_oracle.r[t.JsonValue].fail(error_message)
+            return r[t.JsonValue].fail(error_message)
 
     @staticmethod
     def _handle_discover_command(**kwargs: t.Scalar) -> p.Result[t.JsonValue]:
@@ -273,7 +264,7 @@ class FlextTapOracleCli:
         """
         return FlextTapOracleCli.run_tap_command(
             kwargs=kwargs,
-            params_factory=flext_tap_oracle.m.TapOracle.OracleTapDiscoverParams.from_click_args,
+            params_factory=m.TapOracle.OracleTapDiscoverParams.from_click_args,
             command_factory=lambda params: (
                 FlextTapOracleCli.FlextTapOracleDiscoverCommand(params=params)
             ),
@@ -293,7 +284,7 @@ class FlextTapOracleCli:
         """
         return FlextTapOracleCli.run_tap_command(
             kwargs=kwargs,
-            params_factory=flext_tap_oracle.m.TapOracle.OracleTapSyncParams.from_click_args,
+            params_factory=m.TapOracle.OracleTapSyncParams.from_click_args,
             command_factory=lambda params: FlextTapOracleCli.FlextTapOracleSyncCommand(
                 params=params,
             ),
@@ -315,7 +306,7 @@ class FlextTapOracleCli:
         command_args = sys.argv[1:] if args is None else args
         if any(flag in command_args for flag in ("--help", "--about", "--version")):
 
-            class OracleTapMetadata(flext_meltano.FlextMeltanoSingerSdk.SingerTapBase):
+            class OracleTapMetadata(FlextMeltanoSingerSdk.SingerTapBase):
                 """Oracle tap identity and settings for Singer metadata commands."""
 
                 name = c.TapOracle.TAP_NAME
@@ -355,6 +346,9 @@ def main() -> None:
     except c.Meltano.SINGER_SAFE_EXCEPTIONS as e:
         logger.exception("Unexpected error")
         raise SystemExit(1) from e
+
+
+__all__: list[str] = ["FlextTapOracleCli"]
 
 
 if __name__ == "__main__":
