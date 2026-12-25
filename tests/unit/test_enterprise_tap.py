@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
 from flext_db_oracle import FlextDbOracleSettings
 
 from flext_tap_oracle import __version__
@@ -77,6 +78,18 @@ class TestsFlextTapOracleEnterpriseTap:
 
         tm.ok(result)
         tm.that(result.unwrap().get("service"), eq=tap_oracle_service.tap_name)
+
+    @staticmethod
+    def test_refused_singer_instance_keeps_the_connection_out_of_the_error(
+        tap_oracle_service: FlextTapOracleService,
+    ) -> None:
+        """The refusal names its cause and no value of the settings it received."""
+        received = "value-of-the-connection"
+
+        with flext_infra.FlextInfraTestRunner.nodes.raises(TypeError) as refused:
+            tap_oracle_service.create_tap_instance({"DbOracle": {"host": received}})
+
+        tm.that(str(refused.value), has="CLI dispatch", lacks=received)
 
     @staticmethod
     def test_console_reports_native_singer_metadata(
