@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import flext_infra
 from flext_db_oracle import FlextDbOracleSettings
+from flext_infra import FlextInfraTestRunner
 
 from flext_tap_oracle import __version__
 from tests import (
@@ -86,7 +86,7 @@ class TestsFlextTapOracleEnterpriseTap:
         """The refusal names its cause and no value of the settings it received."""
         received = "value-of-the-connection"
 
-        with flext_infra.FlextInfraTestRunner.nodes.raises(TypeError) as refused:
+        with FlextInfraTestRunner.nodes.raises(TypeError) as refused:
             tap_oracle_service.create_tap_instance({"DbOracle": {"host": received}})
 
         tm.that(str(refused.value), has="CLI dispatch", lacks=received)
