@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from flext_tests import api, d, h, r, td, tf, tk, tm, x
 
     from flext_tap_oracle import (
+        FlextTapOracleCli,
         FlextTapOracleConfig,
         FlextTapOracleConstants,
         FlextTapOracleModels,
@@ -41,6 +42,7 @@ if TYPE_CHECKING:
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTapOracleCli": "flext_tap_oracle",
     "FlextTapOracleConfig": "flext_tap_oracle",
     "FlextTapOracleConstants": "flext_tap_oracle",
     "FlextTapOracleModels": "flext_tap_oracle",
@@ -80,6 +82,7 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "x": "flext_tests",
 }
 __all__ = (
+    "FlextTapOracleCli",
     "FlextTapOracleConfig",
     "FlextTapOracleConstants",
     "FlextTapOracleModels",

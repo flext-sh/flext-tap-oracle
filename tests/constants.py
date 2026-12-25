@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsConstants
 
-from flext_tap_oracle import FlextTapOracleConstants
+from tests import FlextTapOracleConstants
 
 
 class TestsFlextTapOracleConstants(FlextTestsConstants, FlextTapOracleConstants):
